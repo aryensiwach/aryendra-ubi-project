@@ -1,0 +1,48 @@
+System Architecture: User Behavior Insights (UBI) Data Flow
+1. Project Overview
+This document outlines the architecture for tracking and analyzing User Behavior Insights (UBI). The system uses a secure 3-tier architecture to capture user interactions (like clicks and searches) from a web application, process them through a secure backend proxy, and store them in an OpenSearch database for live visualization.
+
+2. Core Components
+A. Frontend (Client-Side UI)
+Technology: React.js
+
+Responsibility: Captures user events (e.g., clicking a product, executing a search).
+
+Security: Does not contain any database credentials. It sends a simple raw JSON payload to the backend API.
+
+B. Backend Proxy (Middleware)
+Technology: Node.js, Express.js
+
+Responsibility: Acts as a secure bridge between the client and the database.
+
+Environment Configuration (.env): Securely stores the OpenSearch URL and credentials. Kept out of version control using .gitignore.
+
+Data Transformation: Intercepts the raw payload, attaches a reliable server-side timestamp, and formats the data to strictly match the OpenSearch UBI Event Schema (action_name, event_attributes).
+
+C. Scalability & Resilience (Optional / Future Scope)
+Technology: Apache Kafka / Message Queue
+
+Purpose: Designed for future scaling. If the OpenSearch database experiences downtime, Kafka acts as a buffer to hold incoming frontend requests. This decoupling ensures zero data loss during server outages.
+
+D. Infrastructure & Database
+Technology: Docker, OpenSearch
+
+Storage: Data is ingested into the ubi_logs index using an Inverted Index for lightning-fast querying.
+
+Persistence: Configured with Docker Named Volumes (opensearch-data). This ensures that the database records and dashboard configurations are permanently saved, even if the Docker containers are restarted or shut down.
+
+E. Visualization & Analytics
+Technology: OpenSearch Dashboards (Port 5601)
+
+Responsibility: Connects to the ubi_logs index to provide a business intelligence UI. It generates live reports, pie charts, and time-series graphs to analyze user behavior.
+
+3. Step-by-Step Data Flow
+Trigger: A user clicks on a book or searches for an item on the React website.
+
+API Call: The frontend sends a basic event payload via HTTP to the Node.js backend.
+
+Processing: The Node.js server reads its .env file for secure credentials, formats the event into the UBI Schema, and adds a timestamp.
+
+Ingestion: The backend securely forwards this formatted data to the OpenSearch Database running in a Docker container (Port 9200).
+
+Insights: An admin logs into OpenSearch Dashboards, where the new data is instantly reflected in custom visualization panels.

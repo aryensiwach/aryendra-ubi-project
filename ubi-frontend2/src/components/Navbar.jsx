@@ -49,6 +49,7 @@ export default function Navbar({
             onChange={(e) => {
               setSearchTerm(e.target.value);
               setShowSuggestions(true);
+              
             }}
             className="w-full bg-gray-100 p-3 pr-12 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
           />
@@ -80,7 +81,7 @@ export default function Navbar({
                 </div>
               ))
             ) : (
-              <div className="p-3 text-sm text-gray-500">Koi book nahi mili...</div>
+              <div className="p-3 text-sm text-gray-500">No book found</div>
             )}
           </div>
         )}
