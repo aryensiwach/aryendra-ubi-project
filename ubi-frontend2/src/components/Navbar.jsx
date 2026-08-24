@@ -7,7 +7,7 @@ export default function Navbar({
 }) {
   const [showSuggestions, setShowSuggestions] = useState(false);
 
-  // Suggestions filter logic
+
   const suggestions = searchTerm.trim() === '' ? [] : books.filter(book =>
     book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
     book.author.toLowerCase().includes(searchTerm.toLowerCase())
