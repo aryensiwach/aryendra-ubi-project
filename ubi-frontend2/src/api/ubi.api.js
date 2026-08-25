@@ -1,9 +1,9 @@
-// Vite me .env padhne ka tareeka import.meta.env hota hai
-const API_BASE_URL = import.meta.env.VITE_API_URL;
+
+const API_URL = import.meta.env.VITE_UBI_ENDPOINT;
 
 export const sendUbiData = async (eventName, payloadData) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/ubi`, {
+    const response = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: eventName, details: payloadData })
